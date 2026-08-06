@@ -5,17 +5,17 @@ namespace ProyectoFinal;
 /// </summary>
 public class MetricasOrdenacion
 {
-    public int TotalComparaciones { get; set; }
+    public int Comparaciones { get; set; }
 
-    public int TotalIntercambios { get; set; }
+    public int Intercambios { get; set; }
 
     public double TiempoMs { get; set; }
 
     public override string ToString()
     {
         return
-            $"Comparaciones : {TotalComparaciones}\n" +
-            $"Intercambios  : {TotalIntercambios}\n" +
-            $"Tiempo (ms)   : {TiempoMs:F3}";
+            $"Comparaciones : {Comparaciones}\n" +
+            $"Intercambios  : {Intercambios}\n" +
+            $"Tiempo (ms)   : {TiempoMs:F3} ms";
     }
 }

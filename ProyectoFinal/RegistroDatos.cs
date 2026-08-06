@@ -1,25 +1,34 @@
 namespace ProyectoFinal;
 
 /// <summary>
-/// Representa un registro de datos inmutable.
+/// Representa un registro de datos.
 /// </summary>
 public readonly struct RegistroDatos
 {
     public int Id { get; }
 
-    public double Valor { get; }
+    public string HashValidacion { get; }
 
-    public string Etiqueta { get; }
+    public double PesoBytes { get; }
 
-    public RegistroDatos(int id, double valor, string etiqueta)
+    public RegistroDatos(int id, string hashValidacion, double pesoBytes)
     {
+        if (id <= 0)
+            throw new ArgumentException("El Id debe ser mayor que cero.", nameof(id));
+
+        if (string.IsNullOrWhiteSpace(hashValidacion))
+            throw new ArgumentNullException(nameof(hashValidacion), "El HashValidacion no puede estar vacío.");
+
+        if (pesoBytes <= 0)
+            throw new ArgumentOutOfRangeException(nameof(pesoBytes), "El PesoBytes debe ser mayor que cero.");
+
         Id = id;
-        Valor = valor;
-        Etiqueta = etiqueta;
+        HashValidacion = hashValidacion;
+        PesoBytes = pesoBytes;
     }
 
     public override string ToString()
     {
-        return $"ID: {Id,-3} | Valor: {Valor,8:F2} | Etiqueta: {Etiqueta}";
+        return $"ID: {Id,-5} | Hash: {HashValidacion,-15} | Peso: {PesoBytes:F2} bytes";
     }
 }
