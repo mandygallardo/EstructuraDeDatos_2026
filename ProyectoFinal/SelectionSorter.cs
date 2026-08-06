@@ -1,17 +1,10 @@
-using System.Diagnostics;
-
 namespace ProyectoFinal;
 
-/// <summary>
-/// Implementa el algoritmo Selection Sort y genera métricas del proceso.
-/// </summary>
 public static class SelectionSorter
 {
-    public static MetricasOrdenacion OrdenarPorSeleccion(RegistroDatos[] datos)
+    public static MetricasOrdenacion Ordenar(RegistroDatos[] datos)
     {
-        MetricasOrdenacion metricas = new MetricasOrdenacion();
-
-        Stopwatch cronometro = Stopwatch.StartNew();
+        var metricas = new MetricasOrdenacion();
 
         int n = datos.Length;
 
@@ -21,9 +14,9 @@ public static class SelectionSorter
 
             for (int j = i + 1; j < n; j++)
             {
-                metricas.TotalComparaciones++;
+                metricas.Comparaciones++;
 
-                if (datos[j].Valor < datos[indiceMinimo].Valor)
+                if (datos[j].Id < datos[indiceMinimo].Id)
                 {
                     indiceMinimo = j;
                 }
@@ -32,14 +25,9 @@ public static class SelectionSorter
             if (indiceMinimo != i)
             {
                 (datos[i], datos[indiceMinimo]) = (datos[indiceMinimo], datos[i]);
-
-                metricas.TotalIntercambios++;
+                metricas.Intercambios++;
             }
         }
-
-        cronometro.Stop();
-
-        metricas.TiempoMs = cronometro.Elapsed.TotalMilliseconds;
 
         return metricas;
     }
