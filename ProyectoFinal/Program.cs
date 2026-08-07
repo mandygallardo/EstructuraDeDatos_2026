@@ -8,35 +8,52 @@ class Program
     {
         try
         {
+            TablaDinamica tabla = new TablaDinamica();
+
             Random random = new Random();
 
-            RegistroDatos[] registros = new RegistroDatos[20];
+            Console.WriteLine("==========================================");
+            Console.WriteLine("        PROYECTO FINAL - FASE 3");
+            Console.WriteLine("==========================================");
 
-            for (int i = 0; i < registros.Length; i++)
+            for (int i = 1; i <= 15; i++)
             {
-                registros[i] = new RegistroDatos(
-                    i + 1,
+                RegistroDatos registro = new RegistroDatos(
+                    i,
                     Math.Round(random.NextDouble() * 1000, 2),
-                    $"Registro {i + 1}"
+                    $"Registro {i}"
                 );
+
+                tabla.InsertarFinal(registro);
             }
 
-            Console.WriteLine("==========================================");
-            Console.WriteLine("        DATOS SIN ORDENAR");
+            Console.WriteLine("\nSe insertaron 15 registros.");
+
+            Console.WriteLine("\nEliminando registro con ID 5...");
+            tabla.EliminarPorId(5);
+
+            Console.WriteLine("Eliminando registro con ID 11...");
+            tabla.EliminarPorId(11);
+
+            RegistroDatos[] registros = tabla.ObtenerComoArreglo();
+
+            Console.WriteLine("\n==========================================");
+            Console.WriteLine("DATOS ANTES DE ORDENAR");
             Console.WriteLine("==========================================");
 
             Mostrar(registros);
 
-            MetricasOrdenacion metricas = SelectionSorter.OrdenarPorSeleccion(registros);
+            MetricasOrdenacion metricas =
+                QuickSorter.Ordenar(registros);
 
             Console.WriteLine("\n==========================================");
-            Console.WriteLine("        DATOS ORDENADOS");
+            Console.WriteLine("DATOS ORDENADOS");
             Console.WriteLine("==========================================");
 
             Mostrar(registros);
 
             Console.WriteLine("\n==========================================");
-            Console.WriteLine("            MÉTRICAS");
+            Console.WriteLine("MÉTRICAS");
             Console.WriteLine("==========================================");
 
             Console.WriteLine(metricas);
@@ -47,8 +64,7 @@ class Program
             Console.WriteLine(ex.Message);
         }
     }
-
-    static void Mostrar(RegistroDatos[] registros)
+        static void Mostrar(RegistroDatos[] registros)
     {
         foreach (RegistroDatos registro in registros)
         {
